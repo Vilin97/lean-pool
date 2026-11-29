@@ -13991,3 +13991,63 @@ projects:
       - 35Q30
       - 35B65
       - 35B60
+  - slug: nanofluid-selection
+    title: "Selection, resonance and start-up in nanofluid boundary-layer energy equations"
+    summary: >-
+      Formalization of a paper on boundary-value problems for H'' + eps F H' + eps mu H = 0 on the
+      half-line from boundary-layer heat transfer. It covers: slow and fast modes; the selected
+      problem and its truncations; the Dirichlet spectrum in a weighted L^2 space for a general
+      drift (infinitely many simple eigenvalues, positive ground state, via Sturm oscillation
+      theory); uniqueness of the start-up problem, and for F = xi its explicit solution with the
+      sharp convergence rate; exact selected solutions via Hermite functions of every real order;
+      and certified numerical values. Includes general results on Sturm comparison, Sturm-Picone,
+      Picone's inequality, Kneser's theorem and Lyapunov's inequality.
+    branch: "ordinary differential equations"
+    entry_module: LeanPool.NanofluidFormal
+    authors:
+      - "Bibek Nagpal"
+    source:
+      title: "Reliability of particle-shape rankings in nanofluid boundary-layer models: conductivity sensitivity, internal heating and far-field consistency"
+      authors: ["Bibek Nagpal"]
+      url: "https://github.com/bibek-nagpal/nanofluid-boundary-layer-analysis"
+      github_repo: "bibek-nagpal/nanofluid-formalization-lean"
+      commit: "96209c35dca744b8f2dc562c61dc12d2d65df8f9"
+    license: Apache-2.0
+    status: verified
+    provenance: AI
+    main_declarations:
+      - Nanofluid.Spectrum.prop4_spectrum
+      - Nanofluid.Uniqueness.prop4_S0_wellposed
+    main_results:
+      - declaration: Nanofluid.SelectedGeneral.prop3_selected
+        informal: "The selected problem (H(0) = 1, zero slow-mode amplitude) has a solution iff the fast mode does not vanish at the wall; it is then unique."
+        source_ref: "Proposition 3(1)"
+      - declaration: Nanofluid.Spectrum.prop4_spectrum
+        informal: "For every admissible drift the Dirichlet eigenvalues in L^2(e^{eps Phi}) form an infinite sequence q1 < q2 < ... -> infinity of simple eigenvalues with a positive ground state; zero counts increase strictly."
+        source_ref: "Proposition 4"
+      - declaration: Nanofluid.GroundStateExistence.prop4_general
+        informal: "The selected solution is positive below the first eigenvalue and changes sign above it; on truncated domains the cold start-up converges at rate exp(-(q1 - q)t), uniformly in the domain."
+        source_ref: "Proposition 4(1),(2),(3)"
+      - declaration: Nanofluid.Uniqueness.prop4_S0_wellposed
+        informal: "For F = xi the start-up problem has exactly one solution in the L^2-bounded classical class; it converges to the selected solution pointwise and in L^2 at the sharp rate, with limit profile kappa xi exp(-eps xi^2/2), kappa != 0."
+        source_ref: "Proposition 4 (F = xi)"
+      - declaration: Nanofluid.HermiteAll.prop5_selected_all
+        informal: "For F = xi + S and every mu >= 0, the selected solution and its Nusselt number in terms of Hermite functions of real order."
+        source_ref: "Proposition 5(1)"
+      - declaration: Nanofluid.Sensitivity.prop1_flat
+        informal: "Without volumetric sources, 0 < d ln Nu / d ln k < k/(k + Ra)."
+        source_ref: "Proposition 1"
+      - declaration: ODE.sturm_comparison
+        informal: "Sturm comparison theorem for (P u')' + Q u = 0 in quasi-derivative form, with the equality case."
+        source_ref: "general ODE theory (Upstream/Sturm.lean)"
+    tags:
+      - ode
+      - boundary-value-problem
+      - sturm-liouville
+      - parabolic-pde
+      - hermite-functions
+    msc:
+      - "34B40"
+      - "34B24"
+      - "35K20"
+      - "33C15"

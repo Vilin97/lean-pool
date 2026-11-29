@@ -185,6 +185,7 @@ public import LeanPool.MulticolorTriangleRamsey.Imports
 public import LeanPool.NFWeakPartition.Imports
 public import LeanPool.NagataFactoriality.Imports
 public import LeanPool.NandakumarRamanaRao.Imports
+public import LeanPool.NanofluidFormal.Imports
 public import LeanPool.NashEmbedding.Imports
 public import LeanPool.NashWilliams.Imports
 public import LeanPool.NaslundCounterexample.Imports
