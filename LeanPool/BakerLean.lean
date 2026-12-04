@@ -22,8 +22,8 @@ MSC: 11J86
 Laurent's interpolation-determinant method, carried out in full. Let `α₁, α₂` be nonzero
 elements of a number field of degree `D`, not roots of unity, `λ₁, λ₂` logarithms of their
 images at an infinite place, and `b₁, b₂ ∈ ℕ` with `Λ = b₂ λ₂ - b₁ λ₁ ≠ 0`. If
-`aᵢ ≥ max (log H(αᵢ), |λᵢ| + 1)`, `E ≥ 0` and `M bᵢ ≤ e^E` with `M = 65 e⁴ (7 + 2DE) a₁ a₂`,
-then `|Λ| ≥ exp (-(3 M (7 + 2DE + a₁ + a₂) + D + 1))`.
+`aᵢ ≥ max (log H(αᵢ), |λᵢ| + 1)`, `E ≥ 0` and `M bᵢ ≤ e^E` with `M = 451 (4 + DE) a₁ a₂`,
+then `|Λ| ≥ exp (-(1015 (4 + DE)² a₁ a₂ + 2 M (a₁ + a₂) + D + 1))`.
 
 Every constant is explicit but not optimised; it is far weaker than
 Laurent–Mignotte–Nesterenko's.

@@ -14023,16 +14023,16 @@ projects:
           Let α₁, α₂ be nonzero, not roots of unity, in a number field of degree D,
           λᵢ logarithms of their images at an infinite place, and b₁, b₂ ∈ ℕ with
           Λ = b₂λ₂ - b₁λ₁ ≠ 0. If aᵢ ≥ log H(αᵢ), aᵢ ≥ |λᵢ| + 1, E ≥ 0 and
-          M bᵢ ≤ e^E with M = 65e⁴(7 + 2DE)a₁a₂, then
-          |Λ| ≥ exp(-(3M(7 + 2DE + a₁ + a₂) + D + 1)).
+          M bᵢ ≤ e^E with M = 451(4 + DE)a₁a₂, then
+          |Λ| ≥ exp(-(1015(4 + DE)²a₁a₂ + 2M(a₁ + a₂) + D + 1)).
         source_ref: >-
           M. Laurent, Linear forms in two logarithms and interpolation
           determinants, Acta Arith. 66 (1994), 181–199 (method; constants here
           are our own and weaker).
       - declaration: BakerLean.Laurent.linearForm_lower_bound_closed
         informal: >-
-          With L = ⌈2(3 + DE)⌉ and K = ⌈64e⁴La₁a₂⌉, coprime b₁, b₂ with b₁ ≥ M
-          satisfy |Λ| > exp(-195e⁴(7 + 2DE)²a₁a₂).
+          With L = ⌈3 + DE⌉ and K = ⌈450La₁a₂⌉, coprime b₁, b₂ with b₁ ≥ M
+          satisfy |Λ| > exp(-1015(4 + DE)²a₁a₂).
         source_ref: Laurent (1994), interpolation-determinant argument with explicit parameters.
       - declaration: BakerLean.Laurent.linearForm_lower_bound_liouville
         informal: >-

@@ -32,10 +32,10 @@ namespace BakerLean.Laurent
 theorem hlog_of_conditions (K L D m₀ Ra Sa : ℕ) (hK : 1 ≤ K) (hL : 1 ≤ L) (hm₁ : 1 ≤ m₀)
     (hmD : m₀ ≤ D) {t b X h₁ h₂ : ℝ} (ht : 0 ≤ t) (hb : 0 < b) (hX1 : 1 ≤ X) (hXK : (K : ℝ) ≤ X)
     (hh₁ : 0 ≤ h₁) (hh₂ : 0 ≤ h₂)
-    (hi : 2 * (3 + D * Real.log X) ≤ L)
-    (hii : Ra * h₁ + Sa * h₂ ≤ K / 4)
-    (hiii : Real.exp 2 * t * X / b ≤ K / 2)
-    (hiv : 2 + D * Real.log (K * L) < K * L / 4) :
+    (hi : 3 + D * Real.log X ≤ L)
+    (hii : Ra * h₁ + Sa * h₂ ≤ K / 10)
+    (hiii : Real.exp 2 * t * X / b ≤ 19 * K / 25)
+    (hiv : 2 + D * Real.log (K * L) < K * L / 50) :
     (m₀ : ℝ) * ((K * L : ℝ) * Real.log 2 + (K * L : ℝ) * Real.log (K * L) +
           L * (K * (K - 1) / 2) * Real.log (Real.exp 2 * X + K) +
           K * (L * (L - 1) / 2) * (t * (Real.exp 2 * X) / b) -
@@ -71,7 +71,7 @@ theorem hlog_of_conditions (K L D m₀ Ra Sa : ℕ) (hK : 1 ≤ K) (hL : 1 ≤ L
       _ = 3 + ℓ := by rw [Real.log_mul (by positivity) hXpos.ne', Real.log_exp]
   have hl2 : Real.log 2 ≤ 1 := by
     have := Real.log_le_sub_one_of_pos (x := 2) (by norm_num); linarith
-  have hlam : t * (Real.exp 2 * X) / b ≤ K / 2 := by
+  have hlam : t * (Real.exp 2 * X) / b ≤ 19 * K / 25 := by
     rw [show t * (Real.exp 2 * X) / b = Real.exp 2 * t * X / b by ring]; exact hiii
   have hlam0 : 0 ≤ t * (Real.exp 2 * X) / b := by positivity
   rw [hρX]
@@ -94,14 +94,14 @@ theorem hlog_of_conditions (K L D m₀ Ra Sa : ℕ) (hK : 1 ≤ K) (hL : 1 ≤ L
   have hHts0 : 0 ≤ Hts := by
     have : (0 : ℝ) ≤ L - 1 := by linarith
     positivity
-  have hHtsle : Hts ≤ L * ν * (K / 4) := by
+  have hHtsle : Hts ≤ L * ν * (K / 10) := by
     have : Hts = (L - 1) * ν * (Ra * h₁ + Sa * h₂) := by rw [hHts]; ring
     rw [this]
     have h0 : 0 ≤ (Ra : ℝ) * h₁ + Sa * h₂ := by positivity
     have : (L - 1) * ν ≤ L * ν := mul_le_mul_of_nonneg_right (by linarith) (by linarith)
     calc (L - 1) * ν * (Ra * h₁ + Sa * h₂) ≤ L * ν * (Ra * h₁ + Sa * h₂) :=
           mul_le_mul_of_nonneg_right this h0
-      _ ≤ L * ν * (K / 4) := mul_le_mul_of_nonneg_left hii (by positivity)
+      _ ≤ L * ν * (K / 10) := mul_le_mul_of_nonneg_left hii (by positivity)
   -- the bound for `T + (D-1) A + Hts`
   set T := ν * Real.log 2 + ν * Real.log ν + L * (K * (K - 1) / 2) * Real.log (Real.exp 2 * X + K) +
     K * (L * (L - 1) / 2) * (t * (Real.exp 2 * X) / b) - ν * (ν - 1) / 2 * 2 with hT
@@ -109,7 +109,8 @@ theorem hlog_of_conditions (K L D m₀ Ra Sa : ℕ) (hK : 1 ≤ K) (hL : 1 ≤ L
     have : (L : ℝ) * (K * (K - 1) / 2) ≤ L * (K * K / 2) := mul_le_mul_of_nonneg_left hKK (by
         linarith)
     exact mul_le_mul this hρK hρK0 (by positivity)
-  have hP4 : K * (L * (L - 1) / 2) * (t * (Real.exp 2 * X) / b) ≤ K * (L * L / 2) * (K / 2) := by
+  have hP4 : K * (L * (L - 1) / 2) * (t * (Real.exp 2 * X) / b) ≤
+      K * (L * L / 2) * (19 * K / 25) := by
     have : (K : ℝ) * (L * (L - 1) / 2) ≤ K * (L * L / 2) := mul_le_mul_of_nonneg_left hLL (by
         linarith)
     exact mul_le_mul this hlam hlam0 (by positivity)
@@ -117,13 +118,13 @@ theorem hlog_of_conditions (K L D m₀ Ra Sa : ℕ) (hK : 1 ≤ K) (hL : 1 ≤ L
     have : (L : ℝ) * (K * (K - 1) / 2) ≤ L * (K * K / 2) := mul_le_mul_of_nonneg_left hKK (by
         linarith)
     exact mul_le_mul_of_nonneg_right this hℓ0
-  have hi' : L * (K * K / 2) * (3 + D * ℓ) ≤ ν * ν / 4 := by
-    have : L * (K * K / 2) * (3 + D * ℓ) = ν * K / 4 * (2 * (3 + D * ℓ)) := by rw [hν]; ring
+  have hi' : L * (K * K / 2) * (3 + D * ℓ) ≤ ν * ν / 2 := by
+    have : L * (K * K / 2) * (3 + D * ℓ) = ν * K / 2 * (3 + D * ℓ) := by rw [hν]; ring
     rw [this]
-    calc ν * K / 4 * (2 * (3 + D * ℓ)) ≤ ν * K / 4 * L :=
+    calc ν * K / 2 * (3 + D * ℓ) ≤ ν * K / 2 * L :=
           mul_le_mul_of_nonneg_left hi (by positivity)
-      _ = ν * ν / 4 := by rw [hν]; ring
-  have hiv' : ν * (2 + D * Real.log ν) < ν * (ν / 4) := mul_lt_mul_of_pos_left hiv (by linarith)
+      _ = ν * ν / 2 := by rw [hν]; ring
+  have hiv' : ν * (2 + D * Real.log ν) < ν * (ν / 50) := mul_lt_mul_of_pos_left hiv (by linarith)
   have hF : T + (D - 1) * A + Hts < 0 := by
     have hD1 : (0 : ℝ) ≤ D - 1 := by linarith
     have e1 : (D - 1) * A ≤ (D - 1) * (ν / 2 * Real.log ν + L * (K * K / 2) * ℓ) :=
@@ -131,8 +132,8 @@ theorem hlog_of_conditions (K L D m₀ Ra Sa : ℕ) (hK : 1 ≤ K) (hL : 1 ≤ L
     have e2 : ν * Real.log 2 ≤ ν := mul_le_of_le_one_right (by linarith) hl2
     have e3 : (D - 1) * (ν / 2 * Real.log ν) ≤ (D - 1) * (ν * Real.log ν) :=
       mul_le_mul_of_nonneg_left (by linarith [mul_nonneg (by linarith : (0:ℝ) ≤ ν) hlν]) hD1
-    have e4 : L * ν * (K / 4) = ν * ν / 4 := by rw [hν]; ring
-    have e5 : K * (L * L / 2) * (K / 2) = ν * ν / 4 := by rw [hν]; ring
+    have e4 : L * ν * (K / 10) = ν * ν / 10 := by rw [hν]; ring
+    have e5 : K * (L * L / 2) * (19 * K / 25) = 19 * (ν * ν) / 50 := by rw [hν]; ring
     have e6 : L * (K * K / 2) * (3 + ℓ) + (D - 1) * (L * (K * K / 2) * ℓ) =
         L * (K * K / 2) * (3 + D * ℓ) := by ring
     have e7 : (D - 1) * (ν / 2 * Real.log ν + L * (K * K / 2) * ℓ) =
@@ -168,11 +169,11 @@ theorem linearForm_lower_bound_recipe {𝕂 : Type*} [Field 𝕂] [NumberField �
     (w₀ : InfinitePlace 𝕂) (lam₁ lam₂ : ℂ) (hl₁ : exp lam₁ = w₀.embedding α₁)
     (hl₂ : exp lam₂ = w₀.embedding α₂) {X : ℝ} (hX1 : 1 ≤ X) (hXK : (K : ℝ) ≤ X)
     (hXmax : (((R₁ + R₂ - 2) * b₂ + (S₁ + S₂ - 2) * b₁ : ℕ) : ℝ) ≤ X)
-    (hi : 2 * (3 + Module.finrank ℚ 𝕂 * Real.log X) ≤ L)
+    (hi : 3 + Module.finrank ℚ 𝕂 * Real.log X ≤ L)
     (hii : (R₁ + R₂ - 2 : ℕ) * Real.log (mulHeight₁ α₁) +
-      (S₁ + S₂ - 2 : ℕ) * Real.log (mulHeight₁ α₂) ≤ K / 4)
-    (hiii : Real.exp 2 * ‖lam₁‖ * X / b₂ ≤ K / 2)
-    (hiv : 2 + Module.finrank ℚ 𝕂 * Real.log (K * L) < K * L / 4) :
+      (S₁ + S₂ - 2 : ℕ) * Real.log (mulHeight₁ α₂) ≤ K / 10)
+    (hiii : Real.exp 2 * ‖lam₁‖ * X / b₂ ≤ 19 * K / 25)
+    (hiv : 2 + Module.finrank ℚ 𝕂 * Real.log (K * L) < K * L / 50) :
     Real.exp (-(2 * (K * L : ℕ))) / 2 <
       ((L - 1 : ℕ) * (S₁ + S₂ - 2 : ℕ) * ‖b₂ * lam₂ - b₁ * lam₁‖ / b₂ : ℝ) := by
   have hXpos : 0 < X := by linarith

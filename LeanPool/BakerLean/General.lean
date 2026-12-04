@@ -15,8 +15,8 @@ public import LeanPool.BakerLean.LiouvilleBound
 field of
 degree `D`; `λᵢ` logarithms of their images at an infinite place; `b₁, b₂ ∈ ℕ` with
 `Λ = b₂ λ₂ - b₁ λ₁ ≠ 0`; `aᵢ ≥ 1` with `log H(αᵢ) ≤ aᵢ`, `|λᵢ| + 1 ≤ aᵢ`; `E ≥ 0` with
-`M bᵢ ≤ e^E`, where `M = 65 e⁴ (7 + 2DE) a₁ a₂`. Then
-`|Λ| ≥ exp (-(3 M (7 + 2DE + a₁ + a₂) + D + 1))`.
+`M bᵢ ≤ e^E`, where `M = 451 (4 + DE) a₁ a₂`. Then
+`|Λ| ≥ exp (-(1015 (4 + DE)² a₁ a₂ + 2 M (a₁ + a₂) + D + 1))`.
 
 No coprimality or size condition on `b₁, b₂` is needed: divide by `gcd(b₁, b₂)`, then use
 `Laurent.linearForm_lower_bound_closed` (in one of its two orientations) when `max(b₁, b₂) ≥ M`, and
@@ -36,23 +36,23 @@ theorem linearForm_lower_bound_effective {𝕂 : Type*} [Field 𝕂] [NumberFiel
     (hl₂ : exp lam₂ = w₀.embedding α₂) {a₁ a₂ E : ℝ} (ha₁ : 1 ≤ a₁) (ha₂ : 1 ≤ a₂)
     (hH₁ : Real.log (mulHeight₁ α₁) ≤ a₁) (hH₂ : Real.log (mulHeight₁ α₂) ≤ a₂)
     (hlam₁ : ‖lam₁‖ + 1 ≤ a₁) (hlam₂ : ‖lam₂‖ + 1 ≤ a₂) (hE0 : 0 ≤ E)
-    (hE₁ : 65 * Real.exp 4 * (7 + 2 * Module.finrank ℚ 𝕂 * E) * a₁ * a₂ * b₁ ≤ Real.exp E)
-    (hE₂ : 65 * Real.exp 4 * (7 + 2 * Module.finrank ℚ 𝕂 * E) * a₁ * a₂ * b₂ ≤ Real.exp E)
+    (hE₁ : 451 * (4 + Module.finrank ℚ 𝕂 * E) * a₁ * a₂ * b₁ ≤ Real.exp E)
+    (hE₂ : 451 * (4 + Module.finrank ℚ 𝕂 * E) * a₁ * a₂ * b₂ ≤ Real.exp E)
     (hΛ : (b₂ : ℂ) * lam₂ - b₁ * lam₁ ≠ 0) :
-    Real.exp (-(3 * (65 * Real.exp 4 * (7 + 2 * Module.finrank ℚ 𝕂 * E) * a₁ * a₂) *
-        (7 + 2 * Module.finrank ℚ 𝕂 * E + a₁ + a₂) + Module.finrank ℚ 𝕂 + 1)) ≤
+    Real.exp (-(1015 * (4 + Module.finrank ℚ 𝕂 * E) ^ 2 * a₁ * a₂ +
+        2 * (451 * (4 + Module.finrank ℚ 𝕂 * E) * a₁ * a₂) * (a₁ + a₂) +
+        Module.finrank ℚ 𝕂 + 1)) ≤
       ‖(b₂ : ℂ) * lam₂ - b₁ * lam₁‖ := by
   classical
   set D := Module.finrank ℚ 𝕂 with hD
-  set M := 65 * Real.exp 4 * (7 + 2 * (D : ℝ) * E) * a₁ * a₂ with hMdef
+  set M := 451 * (4 + (D : ℝ) * E) * a₁ * a₂ with hMdef
   have hD0 : (0 : ℝ) ≤ D := Nat.cast_nonneg _
   have hDE : 0 ≤ (D : ℝ) * E := mul_nonneg hD0 hE0
-  have he4 : 1 ≤ Real.exp 4 := Real.one_le_exp (by norm_num)
   have hM2 : 2 ≤ M := by
     have h1 : (1 : ℝ) ≤ a₁ * a₂ := by nlinarith
-    have h2 : (65 : ℝ) * 7 ≤ 65 * Real.exp 4 * (7 + 2 * D * E) := by nlinarith
-    calc (2 : ℝ) ≤ 65 * 7 * 1 := by norm_num
-      _ ≤ 65 * Real.exp 4 * (7 + 2 * D * E) * (a₁ * a₂) :=
+    have h2 : (451 : ℝ) * 4 ≤ 451 * (4 + D * E) := by nlinarith
+    calc (2 : ℝ) ≤ 451 * 4 * 1 := by norm_num
+      _ ≤ 451 * (4 + D * E) * (a₁ * a₂) :=
           mul_le_mul h2 h1 zero_le_one (by positivity)
       _ = M := by rw [hMdef]; ring
   have hM0 : 0 ≤ M := by linarith
@@ -86,13 +86,10 @@ theorem linearForm_lower_bound_effective {𝕂 : Type*} [Field 𝕂] [NumberFiel
   have ha₁0 : 0 ≤ a₁ := by linarith
   have ha₂0 : 0 ≤ a₂ := by linarith
   -- the exponent of the closed form is at most ours
-  have hexp_closed : 195 * Real.exp 4 * (7 + 2 * D * E) ^ 2 * a₁ * a₂ ≤
-      3 * M * (7 + 2 * D * E + a₁ + a₂) + D + 1 := by
-    have : 195 * Real.exp 4 * (7 + 2 * D * E) ^ 2 * a₁ * a₂ = 3 * M * (7 + 2 * D * E) := by
-      rw [hMdef]; ring
-    rw [this]
-    have : 0 ≤ 3 * M * (a₁ + a₂) := by positivity
-    nlinarith
+  have hexp_closed : 1015 * (4 + D * E) ^ 2 * a₁ * a₂ ≤
+      1015 * (4 + D * E) ^ 2 * a₁ * a₂ + 2 * M * (a₁ + a₂) + D + 1 := by
+    have : 0 ≤ 2 * M * (a₁ + a₂) := by positivity
+    linarith
   by_cases hbig₁ : M ≤ c₁
   · -- orientation 1
     have hc₂0 : 0 < c₂ := by
@@ -111,14 +108,13 @@ theorem linearForm_lower_bound_effective {𝕂 : Type*} [Field 𝕂] [NumberFiel
       · rw [h, Nat.gcd_zero_left] at hcop
         rw [hcop] at hbig₂; push_cast at hbig₂; linarith
       · exact h
-    have hM' : 65 * Real.exp 4 * (7 + 2 * (D : ℝ) * E) * a₂ * a₁ = M := by rw [hMdef]; ring
+    have hM' : 451 * (4 + (D : ℝ) * E) * a₂ * a₁ = M := by rw [hMdef]; ring
     have := linearForm_lower_bound_closed c₂ c₁ hc₁0 (Nat.Coprime.symm hcop) α₂ α₁ hα₂ hα₁ hroot₂ w₀
       lam₂ lam₁ hl₂ hl₁ ha₂ ha₁ hH₂ hH₁ (by linarith) hlam₁ hE0 (by rw [hM']; exact hE₂')
       (by rw [hM']; exact hE₁') (by rw [hM']; exact hbig₂)
     rw [norm_sub_rev] at this
     refine le_trans (Real.exp_le_exp.mpr ?_) this.le
-    have : 195 * Real.exp 4 * (7 + 2 * (D : ℝ) * E) ^ 2 * a₂ * a₁ =
-        195 * Real.exp 4 * (7 + 2 * D * E) ^ 2 * a₁ * a₂ := by ring
+    have : 1015 * (4 + (D : ℝ) * E) ^ 2 * a₂ * a₁ = 1015 * (4 + D * E) ^ 2 * a₁ * a₂ := by ring
     linarith
   -- both small: Liouville
   push Not at hbig₁ hbig₂
@@ -127,11 +123,9 @@ theorem linearForm_lower_bound_effective {𝕂 : Type*} [Field 𝕂] [NumberFiel
   refine le_trans (Real.exp_le_exp.mpr ?_) hlio
   have h1 : (c₁ : ℝ) * a₁ ≤ M * a₁ := mul_le_mul_of_nonneg_right hbig₁.le ha₁0
   have h2 : (c₂ : ℝ) * a₂ ≤ M * a₂ := mul_le_mul_of_nonneg_right hbig₂.le ha₂0
-  have h3 : 0 ≤ M * (7 + 2 * D * E) := by positivity
-  have h4 : 0 ≤ M * a₁ := mul_nonneg hM0 ha₁0
+  have h3 : 0 ≤ 1015 * (4 + D * E) ^ 2 * a₁ * a₂ := by positivity
   have h5 : 0 ≤ M * a₂ := mul_nonneg hM0 ha₂0
-  have : 3 * M * (7 + 2 * D * E + a₁ + a₂) =
-      3 * (M * (7 + 2 * D * E)) + 3 * (M * a₁) + 3 * (M * a₂) := by ring
+  have : 2 * M * (a₁ + a₂) = 2 * (M * a₁) + 2 * (M * a₂) := by ring
   linarith
 
 /-- `x ≤ e^{x/2}` for every real `x`. -/
@@ -144,7 +138,7 @@ lemma le_exp_half (x : ℝ) : x ≤ Real.exp (x / 2) := by
   linarith
 
 /-- **Effective lower bound with `E` given explicitly.** Same hypotheses as
-`Laurent.linearForm_lower_bound_effective`, with `E = 2 log (585 e⁴ D a₁ a₂ (max(b₁,b₂) + 1))`. -/
+`Laurent.linearForm_lower_bound_effective`, with `E = 2 log (2255 D a₁ a₂ (max(b₁,b₂) + 1))`. -/
 theorem linearForm_lower_bound_effective' {𝕂 : Type*} [Field 𝕂] [NumberField 𝕂]
     (b₁ b₂ : ℕ) (α₁ α₂ : 𝕂) (hα₁ : α₁ ≠ 0) (hα₂ : α₂ ≠ 0)
     (hroot₁ : ∀ n : ℕ, 0 < n → α₁ ^ n ≠ 1) (hroot₂ : ∀ n : ℕ, 0 < n → α₂ ^ n ≠ 1)
@@ -152,26 +146,25 @@ theorem linearForm_lower_bound_effective' {𝕂 : Type*} [Field 𝕂] [NumberFie
     (hl₂ : exp lam₂ = w₀.embedding α₂) {a₁ a₂ E : ℝ} (ha₁ : 1 ≤ a₁) (ha₂ : 1 ≤ a₂)
     (hH₁ : Real.log (mulHeight₁ α₁) ≤ a₁) (hH₂ : Real.log (mulHeight₁ α₂) ≤ a₂)
     (hlam₁ : ‖lam₁‖ + 1 ≤ a₁) (hlam₂ : ‖lam₂‖ + 1 ≤ a₂)
-    (hE : E = 2 * Real.log (585 * Real.exp 4 * Module.finrank ℚ 𝕂 * a₁ * a₂ * (max b₁ b₂ + 1)))
+    (hE : E = 2 * Real.log (2255 * Module.finrank ℚ 𝕂 * a₁ * a₂ * (max b₁ b₂ + 1)))
     (hΛ : (b₂ : ℂ) * lam₂ - b₁ * lam₁ ≠ 0) :
-    Real.exp (-(3 * (65 * Real.exp 4 * (7 + 2 * Module.finrank ℚ 𝕂 * E) * a₁ * a₂) *
-        (7 + 2 * Module.finrank ℚ 𝕂 * E + a₁ + a₂) + Module.finrank ℚ 𝕂 + 1)) ≤
+    Real.exp (-(1015 * (4 + Module.finrank ℚ 𝕂 * E) ^ 2 * a₁ * a₂ +
+        2 * (451 * (4 + Module.finrank ℚ 𝕂 * E) * a₁ * a₂) * (a₁ + a₂) +
+        Module.finrank ℚ 𝕂 + 1)) ≤
       ‖(b₂ : ℂ) * lam₂ - b₁ * lam₁‖ := by
   classical
   set D := Module.finrank ℚ 𝕂 with hD
   have hD1 : (1 : ℝ) ≤ D := by exact_mod_cast Module.finrank_pos (R := ℚ) (M := 𝕂)
-  have he4 : 1 ≤ Real.exp 4 := Real.one_le_exp (by norm_num)
   set B : ℝ := max (b₁ : ℝ) b₂ + 1 with hB
   have hB1 : 1 ≤ B := by
     have : (0 : ℝ) ≤ max (b₁ : ℝ) b₂ := le_max_of_le_left (Nat.cast_nonneg _)
     linarith
-  set Q := 585 * Real.exp 4 * D * a₁ * a₂ * B with hQ
-  have hQ1 : 585 ≤ Q := by
+  set Q := 2255 * D * a₁ * a₂ * B with hQ
+  have hQ1 : 2255 ≤ Q := by
     have h1 : (1 : ℝ) ≤ a₁ * a₂ := by nlinarith
-    have h2 : (1 : ℝ) ≤ Real.exp 4 * D := by nlinarith
-    have h3 : (1 : ℝ) ≤ Real.exp 4 * D * (a₁ * a₂) := by nlinarith
-    have h4 : (1 : ℝ) ≤ Real.exp 4 * D * (a₁ * a₂) * B := by nlinarith
-    have : Q = 585 * (Real.exp 4 * D * (a₁ * a₂) * B) := by rw [hQ]; ring
+    have h3 : (1 : ℝ) ≤ D * (a₁ * a₂) := by nlinarith
+    have h4 : (1 : ℝ) ≤ D * (a₁ * a₂) * B := by nlinarith
+    have : Q = 2255 * (D * (a₁ * a₂) * B) := by rw [hQ]; ring
     rw [this]; linarith
   have hQpos : 0 < Q := by linarith
   have hEQ : E = 2 * Real.log Q := by
@@ -179,9 +172,9 @@ theorem linearForm_lower_bound_effective' {𝕂 : Type*} [Field 𝕂] [NumberFie
   have hQe : Q = Real.exp (E / 2) := by
     rw [hEQ, mul_div_cancel_left₀ _ (two_ne_zero), Real.exp_log hQpos]
   have hE1 : 1 ≤ E := by
-    have : Real.log 585 ≤ Real.log Q := Real.log_le_log (by norm_num) hQ1
-    have h2 : 1 ≤ Real.log 585 := by
-      have h4 : Real.log 4 ≤ Real.log 585 := Real.log_le_log (by norm_num) (by norm_num)
+    have : Real.log 2255 ≤ Real.log Q := Real.log_le_log (by norm_num) hQ1
+    have h2 : 1 ≤ Real.log 2255 := by
+      have h4 : Real.log 4 ≤ Real.log 2255 := Real.log_le_log (by norm_num) (by norm_num)
       have h22 : Real.log 4 = Real.log 2 + Real.log 2 := by
         rw [← Real.log_mul (by norm_num) (by norm_num)]; norm_num
       have := Real.one_sub_inv_le_log_of_pos (x := 2) (by norm_num)
@@ -190,16 +183,16 @@ theorem linearForm_lower_bound_effective' {𝕂 : Type*} [Field 𝕂] [NumberFie
     linarith
   have hE0 : 0 ≤ E := by linarith
   have hDE : (1 : ℝ) ≤ D * E := by nlinarith
-  -- `M b ≤ M B ≤ 585 e⁴ D a₁ a₂ B · E = Q E ≤ e^{E/2} e^{E/2} = e^E`
+  -- `M b ≤ M B ≤ 2255 D a₁ a₂ B · E = Q E ≤ e^{E/2} e^{E/2} = e^E`
   have hMB : ∀ b : ℕ, (b : ℝ) ≤ max (b₁ : ℝ) b₂ →
-      65 * Real.exp 4 * (7 + 2 * D * E) * a₁ * a₂ * b ≤ Real.exp E := by
+      451 * (4 + D * E) * a₁ * a₂ * b ≤ Real.exp E := by
     intro b hb
     have hbB : (b : ℝ) ≤ B := by linarith
-    have h7 : 7 + 2 * (D : ℝ) * E ≤ 9 * (D * E) := by linarith
-    have hc : 0 ≤ 65 * Real.exp 4 * a₁ * a₂ := by positivity
-    calc 65 * Real.exp 4 * (7 + 2 * D * E) * a₁ * a₂ * b
-        = (65 * Real.exp 4 * a₁ * a₂) * (7 + 2 * D * E) * b := by ring
-      _ ≤ (65 * Real.exp 4 * a₁ * a₂) * (9 * (D * E)) * B := by
+    have h7 : 4 + (D : ℝ) * E ≤ 5 * (D * E) := by linarith
+    have hc : 0 ≤ 451 * a₁ * a₂ := by positivity
+    calc 451 * (4 + D * E) * a₁ * a₂ * b
+        = (451 * a₁ * a₂) * (4 + D * E) * b := by ring
+      _ ≤ (451 * a₁ * a₂) * (5 * (D * E)) * B := by
           gcongr
       _ = Q * E := by rw [hQ]; ring
       _ ≤ Real.exp (E / 2) * Real.exp (E / 2) := by
