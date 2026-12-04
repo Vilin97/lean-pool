@@ -13991,3 +13991,57 @@ projects:
       - 35Q30
       - 35B65
       - 35B60
+  - slug: baker-lean
+    title: An effective lower bound for linear forms in two logarithms
+    summary: >-
+      Carries out Laurent's interpolation-determinant method for linear forms in
+      two logarithms of algebraic numbers in a number field of degree D. Proves a
+      Cauchy–Binet expansion, Hadamard and Schwarz-lemma bounds for the
+      interpolation determinant, a zero lemma giving a nonvanishing minor, and
+      the product-formula (Liouville) lower bound via Mathlib heights. Combined
+      with explicit parameter choices and counting lemmas, these give a fully
+      explicit lower bound for |b₂λ₂ - b₁λ₁| with no coprimality or size
+      condition on b₁, b₂. The constants are explicit but not optimised: they
+      are far weaker than Laurent–Mignotte–Nesterenko's.
+    branch: number theory
+    entry_module: LeanPool.BakerLean
+    authors:
+      - tox5tox5
+    source:
+      title: BakerLean, original Lean development
+      url: https://github.com/tox5tox5/BakerLean/tree/010113b797e172a6e18679400e650771dc77dd7b
+      github_repo: tox5tox5/BakerLean
+      commit: 010113b797e172a6e18679400e650771dc77dd7b
+    license: Apache-2.0
+    status: verified
+    provenance: AI
+    main_declarations:
+      - BakerLean.Laurent.linearForm_lower_bound_effective
+    main_results:
+      - declaration: BakerLean.Laurent.linearForm_lower_bound_effective
+        informal: >-
+          Let α₁, α₂ be nonzero, not roots of unity, in a number field of degree D,
+          λᵢ logarithms of their images at an infinite place, and b₁, b₂ ∈ ℕ with
+          Λ = b₂λ₂ - b₁λ₁ ≠ 0. If aᵢ ≥ log H(αᵢ), aᵢ ≥ |λᵢ| + 1, E ≥ 0 and
+          M bᵢ ≤ e^E with M = 451(4 + DE)a₁a₂, then
+          |Λ| ≥ exp(-(1015(4 + DE)²a₁a₂ + 2M(a₁ + a₂) + D + 1)).
+        source_ref: >-
+          M. Laurent, Linear forms in two logarithms and interpolation
+          determinants, Acta Arith. 66 (1994), 181–199 (method; constants here
+          are our own and weaker).
+      - declaration: BakerLean.Laurent.linearForm_lower_bound_closed
+        informal: >-
+          With L = ⌈3 + DE⌉ and K = ⌈450La₁a₂⌉, coprime b₁, b₂ with b₁ ≥ M
+          satisfy |Λ| > exp(-1015(4 + DE)²a₁a₂).
+        source_ref: Laurent (1994), interpolation-determinant argument with explicit parameters.
+      - declaration: BakerLean.Laurent.linearForm_lower_bound_liouville
+        informal: >-
+          If Λ ≠ 0 then |Λ| ≥ exp(-(2b₁a₁ + b₂a₂ + D + 1)) (Liouville-type bound
+          from the product formula).
+        source_ref: Classical Liouville inequality via the product formula.
+    tags:
+      - transcendence
+      - linear-forms-in-logarithms
+      - interpolation-determinant
+    msc:
+      - 11J86
