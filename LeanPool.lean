@@ -12,6 +12,7 @@ public import LeanPool.ArchonFirstProofResults.Imports
 public import LeanPool.ArtinWedderburn.Imports
 public import LeanPool.AsymptoticTrianglePacking.Imports
 public import LeanPool.BKARForestFormula.Imports
+public import LeanPool.BakerLean.Imports
 public import LeanPool.BannaiBannaiStanton.Imports
 public import LeanPool.Basic.Imports
 public import LeanPool.BeckFialaMatrix.Imports
